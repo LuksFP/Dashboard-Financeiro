@@ -1,0 +1,374 @@
+/* =========================================
+   USER MANAGEMENT – UI PREMIUM DASHBOARD
+   Estilo Inspirado em Stripe / HubSpot / Vercel
+   ========================================= */
+
+/* Container Geral */
+.users-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------
+   HEADER + BOTÃO ADICIONAR
+------------------------------ */
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.users-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.add-user-btn {
+  padding: 10px 18px;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  background: #4f46e5;
+  border-radius: 8px;
+  transition: 0.2s ease;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.add-user-btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+/* -----------------------------
+   FILTROS / INPUTS
+------------------------------ */
+
+.users-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.users-filters input,
+.users-filters select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 240px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.users-filters input:focus,
+.users-filters select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  outline: none;
+}
+
+/* -----------------------------
+   TABELA
+------------------------------ */
+
+.users-table-box {
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table thead {
+  background: #f9fafb;
+}
+
+.users-table th {
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.users-table td {
+  padding: 14px;
+  font-size: 14px;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Sem usuários */
+.users-table .empty {
+  text-align: center;
+  padding: 25px;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+/* Hover nas linhas */
+.users-table tbody tr:hover {
+  background: #f5f7ff;
+}
+
+/* -----------------------------
+   STATUS BADGES
+------------------------------ */
+
+.status {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-transform: capitalize;
+}
+
+.status.active {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.status.inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status.pending {
+  background: #fef9c3;
+  color: #eab308;
+}
+
+/* -----------------------------
+   BOTÕES EDITAR/EXCLUIR
+------------------------------ */
+
+.action-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.action-btn.edit {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.action-btn.edit:hover {
+  background: #e0e7ff;
+}
+
+.action-btn.delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.action-btn.delete:hover {
+  background: #fecaca;
+}
+
+/* -----------------------------
+   MODAL
+------------------------------ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: #fff;
+  padding: 25px;
+  width: 420px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  animation: popup 0.25s ease;
+}
+
+@keyframes popup {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #1f2937;
+}
+
+/* Inputs do modal */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+  outline: none;
+}
+
+/* Estilização aprimorada do modal de exclusão */
+
+/* Área dos botões */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* Botão cancelar */
+.modal-actions .cancel {
+  padding: 12px 20px;
+  background: #f5f6f8;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  font-weight: 500;
+  color: #4b5563;
+  transition: .25s ease;
+}
+
+.modal-actions .cancel:hover {
+  background: #e9eaec;
+  border-color: #d1d5db;
+}
+
+/* Botão excluir (versão mais forte) */
+.modal-actions .delete {
+  padding: 12px 20px;
+  background: #ef4444;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  transition: .25s ease;
+}
+
+.modal-actions .delete:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Animação leve ao abrir o modal */
+.modal {
+  animation: modalPop .25s ease;
+}
+
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.modal-actions .save {
+  padding: 10px 16px;
+  background: #4f46e5;
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.modal-actions .save:hover {
+  background: #4338ca;
+}
+
+/* OVERLAY DO MODAL */
+.modal-overlay {
+  position: fixed;          /* garante que cobre tudo */
+  top: 0;
+  left: 0;
+  width: 100vw;             /* cobre toda a largura da viewport */
+  height: 100vh;            /* cobre toda a altura da viewport */
+  background: rgba(0, 0, 0, 0.30);
+  backdrop-filter: blur(4px); /* efeito fosco */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;             /* fica acima DE TUDO */
+}
+
+
+/* ===== SELECT DE STATUS CORRIGIDO ===== */
+.users-filters select,
+.status-select {
+  padding: 10px 18px;            /* padding geral */
+  padding-right: 40px !important; /* aumenta espaço pra evitar sobrepor a seta */
+  border: 2px solid #dcdcdc;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+  color: #333;
+  cursor: pointer;
+  transition: 0.25s ease;
+
+  appearance: none;
+
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'><polygon points='0,0 140,0 70,90' fill='%23888888'/></svg>");
+  background-repeat: no-repeat;
+  background-size: 12px;
+  background-position: right 14px center; /* distância da borda */
+}
+
+
+.users-filters select:hover,
+.status-select:hover {
+  border-color: #b5b5b5;
+}
+
+.users-filters select:focus,
+.status-select:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+

@@ -1,0 +1,69 @@
+.profile-container {
+  padding: 25px;
+}
+
+.profile-card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  gap: 30px;
+  border: 1px solid var(--border);
+}
+
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+}
+
+.profile-upload {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--hover);
+  cursor: pointer;
+}
+
+.profile-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-right label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-right input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.profile-save {
+  margin-top: 15px;
+  padding: 12px;
+  background: #4f46e5;
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.profile-save:hover {
+  background: #4338ca;
+}

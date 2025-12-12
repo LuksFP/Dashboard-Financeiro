@@ -1,0 +1,209 @@
+/* ======================================
+   VARIÁVEIS DO TEMA (Somente modo claro)
+====================================== */
+
+:root{
+  --bg: #f5f6fa;
+  --bg-secondary: #ffffff;
+  --text: #1a1a1a;
+
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e3e3e3;
+  --sidebar-hover: #f0f0f0;
+
+  --header-bg: #ffffff;
+
+  --card-bg: #ffffff;
+
+  --primary-color: #4f46e5;
+
+  --border: #e6e6e6;
+  --transition: 0.25s ease;
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+/* ======================================
+   GLOBAIS
+====================================== */
+
+*{ box-sizing:border-box }
+html,body,#root{ height:100% }
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  color:var(--text);
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  scroll-behavior:smooth;
+}
+
+.layout{
+  display:flex;
+  min-height:100vh;
+  width:100%;
+  overflow:hidden;
+}
+
+/* ======================================
+   SIDEBAR
+====================================== */
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  height:100vh;
+  width:250px;
+  padding:20px;
+  background:var(--sidebar-bg);
+  border-right:1px solid var(--sidebar-border);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  transition: transform var(--transition), width 0.18s var(--transition), box-shadow 0.18s var(--transition), background var(--transition);
+  z-index:40;
+  box-shadow: var(--shadow-sm);
+}
+
+/* mini mode se você quiser usar JS */
+.sidebar.collapsed{ width:80px; }
+.sidebar.collapsed .label{ display:none; }
+
+.nav-item{
+  display:block;
+  padding:10px 12px;
+  border-radius:8px;
+  color:var(--text);
+  text-decoration:none;
+  transition: background var(--transition);
+}
+
+.nav-item:hover{ background:var(--sidebar-hover); }
+
+/* ======================================
+   CONTENT AREA
+====================================== */
+
+.layout-content-area{
+  margin-left:250px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  transition: margin-left var(--transition);
+}
+
+.layout-content-area.sidebar-collapsed{
+  margin-left:80px;
+}
+
+/* MOBILE */
+@media (max-width:900px){
+  .sidebar{
+    transform:translateX(-110%);
+    box-shadow:none;
+  }
+  .sidebar.open{
+    transform:translateX(0);
+    box-shadow: 6px 20px 50px rgba(2,6,23,0.45);
+  }
+  .layout-content-area{
+    margin-left:0;
+  }
+}
+
+@media (max-width:700px){
+  .sidebar{ width:220px; }
+}
+
+/* ======================================
+   OVERLAY (mobile)
+====================================== */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background: rgba(2,6,23,0.45);
+  backdrop-filter: blur(4px);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 0.18s ease;
+  z-index:35;
+}
+.overlay.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ======================================
+   HEADER
+====================================== */
+
+.header{
+  position:sticky;
+  top:0;
+  height:60px;
+  padding:0 18px;
+  background:var(--bg-secondary);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:50;
+  transition: background var(--transition), border var(--transition);
+}
+
+/* REMOVEI COMPLETAMENTE O HAMBURGUER */
+.menu-btn{ display:none !important; }
+
+/* ações do header */
+.header-actions{ display:flex; gap:12px; }
+
+/* ======================================
+   DROPDOWN
+====================================== */
+
+.dropdown-wrapper{ position:relative; }
+.dropdown-menu{
+  position:absolute;
+  top:42px;
+  right:0;
+  background:var(--card-bg);
+  border:1px solid var(--sidebar-border);
+  border-radius:10px;
+  width:240px;
+  padding:10px;
+  box-shadow:var(--shadow-md);
+  animation: dropdownFade .18s ease;
+}
+@keyframes dropdownFade {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ======================================
+   CONTENT
+====================================== */
+
+.layout-content{
+  padding:22px;
+  overflow-y:auto;
+  flex:1;
+}
+
+@media (max-width:900px){
+  .layout-content{ padding:16px; }
+}
+
+/* ======================================
+   UTILS
+====================================== */
+
+button:focus,a:focus,input:focus,select:focus,textarea:focus{
+  outline:3px solid rgba(79,70,229,0.08);
+  outline-offset:2px;
+}
+
+

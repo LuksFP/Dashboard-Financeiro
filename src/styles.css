@@ -1,0 +1,185 @@
+/* ============================
+   RESET & BASE GLOBAL
+============================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ============================
+   VARIÁVEIS – LIGHT MODE
+============================= */
+:root {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #555;
+
+  --border-color: #e6e6e6;
+
+  --accent: #4a90e2;
+  --accent-hover: #3a78c2;
+
+  --shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* ============================
+   VARIÁVEIS – DARK MODE
+============================= */
+.dark {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #161616;
+  --bg-card: #1d1d1d;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+
+  --border-color: #2e2e2e;
+
+  --accent: #4a90e2;
+  --accent-hover: #6aaaff;
+
+  --shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* ============================
+   LAYOUT BASE
+============================= */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* Área principal (exclui sidebar) */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  transition: background 0.3s ease;
+}
+
+main {
+  padding: 20px;
+}
+
+/* ============================
+   SCROLL
+============================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ============================
+   ELEMENTOS GERAIS
+============================= */
+
+.card {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ============================
+   BOTÕES PADRÃO
+============================= */
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+/* ===== CORRIGIR PROBLEMAS DE FUNDO (AZUL/ROXO) ===== */
+
+body,
+.layout,
+.content-area,
+main {
+  background: var(--bg-primary) !important;
+}
+
+/* Canvas (gráficos) sempre transparente */
+canvas {
+  background: transparent !important;
+}
+
+/* Corrigir possíveis heranças de cor */
+.chart-container,
+.chart-wrapper,
+.chart-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Remover qualquer fundo que o Chart.js possa setar */
+.chartjs-render-monitor {
+  background: transparent !important;
+}
+
+/* Títulos no gráfico */
+.dark .chart-title,
+.chart-title {
+  color: var(--text-primary) !important;
+}
+
+/* Forçar texto do gráfico */
+.dark .chartjs-label,
+.chartjs-label {
+  fill: var(--text-primary) !important;
+}
